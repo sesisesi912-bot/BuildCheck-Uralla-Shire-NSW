@@ -1,0 +1,7 @@
+Flask>=3.0,<4
+GeoPandas>=1.0,<2
+pandas>=2.0,<4
+openpyxl>=3.1,<4
+pyogrio>=0.9,<1
+shapely>=2.0,<3
+requests>=2.32,<3
