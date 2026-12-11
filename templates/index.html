@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header class="topbar"><div class="brand-mark">BC</div><div><div class="brand">BuildCheck</div><div class="subbrand">URALLA SHIRE · NSW</div></div><span class="status"><i></i> Local workspace</span></header>
+<main class="shell">
+  <section class="intro"><div class="eyebrow">PROPERTY FEASIBILITY WORKSPACE</div><h1>Understand the planning controls<br><span>before you build.</span></h1><p>Enter a property location to identify its zone from the supplied zoning GeoPackage and view the seven controls in your supplied rules workbook.</p></section>
+  <section class="workspace">
+    <div class="panel input-panel"><div class="panel-heading"><div><div class="eyebrow">STEP 01</div><h2>Property location</h2></div><span class="tag">GIS lookup</span></div>
+      <label for="address">Property address</label><input id="address" autocomplete="street-address" placeholder="e.g. 12 Bridge Street, Uralla NSW">
+      <p class="hint">Enter the property address. BuildCheck will find its coordinates automatically and check the point against the Uralla zoning GeoPackage. You can also click the map to place a point manually.</p>
+      <button id="lookupBtn" class="primary">Find zoning <span>→</span></button><div id="message" class="message" role="status"></div>
+    </div>
+    <div class="panel map-panel"><div class="panel-heading"><div><div class="eyebrow">STEP 02</div><h2>Location preview</h2></div><span class="tag">Map</span></div><div id="map"></div><div class="map-foot">Address coordinates are detected automatically. Click the map to select a location; BuildCheck will reverse-geocode it and fill the address search field automatically. Address lookup uses OpenStreetMap Nominatim.</div></div>
+  </section>
+  <section id="results" class="panel results hidden"><div class="panel-heading"><div><div class="eyebrow">STEP 03</div><h2>Detected zoning & house controls</h2></div><span id="zoneBadge" class="zone-badge">—</span></div><div id="zoneWarning" class="notice"></div><div id="controls" class="controls-grid"></div><p class="source-note">Source: Uralla Shire Council house-rules workbook supplied with this project. Blank values are shown as not supplied; no missing controls are invented. This is an initial screening aid, not a council determination.</p></section>
+  <footer>BuildCheck · Uralla Shire NSW · Local development workspace</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
